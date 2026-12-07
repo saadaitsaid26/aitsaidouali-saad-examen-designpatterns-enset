@@ -1,0 +1,24 @@
+# Build
+target/
+# IDE
+.idea/
+.vscode/
+*.iml
+# Java
+*.class
+# LaTeX auxiliaries (keep final PDF)
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+# OS
+.DS_Store
+Thumbs.db
+# Report sources (kept locally, not tracked)
+report/
