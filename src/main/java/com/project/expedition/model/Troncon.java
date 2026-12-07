@@ -4,21 +4,28 @@ import com.project.expedition.tarif.OptionTarifaire;
 import com.project.expedition.tarif.PolitiqueTarifaire;
 
 /**
- * Portion d'itinéraire portant une politique tarifaire remplaçable.
+ * Portion d'itinéraire reliant deux sites et portant une politique tarifaire remplaçable.
  * Les options tarifaires sont des décorateurs cumulés sur cette politique.
  */
 public class Troncon {
 
+    private final Site depart;
+    private final Site arrivee;
     private final double distanceKm;
     private PolitiqueTarifaire politique;
 
-    public Troncon(double distanceKm, PolitiqueTarifaire politique) {
+    public Troncon(Site depart, Site arrivee, double distanceKm, PolitiqueTarifaire politique) {
+        if (depart == null || arrivee == null) {
+            throw new IllegalArgumentException("Les sites de départ et d'arrivée sont obligatoires");
+        }
         if (distanceKm <= 0) {
             throw new IllegalArgumentException("La distance doit être strictement positive");
         }
         if (politique == null) {
             throw new IllegalArgumentException("La politique tarifaire est obligatoire");
         }
+        this.depart = depart;
+        this.arrivee = arrivee;
         this.distanceKm = distanceKm;
         this.politique = politique;
     }
@@ -45,6 +52,14 @@ public class Troncon {
             throw new IllegalArgumentException("La politique tarifaire est obligatoire");
         }
         this.politique = nouvelle;
+    }
+
+    public Site getDepart() {
+        return depart;
+    }
+
+    public Site getArrivee() {
+        return arrivee;
     }
 
     public double getDistanceKm() {
