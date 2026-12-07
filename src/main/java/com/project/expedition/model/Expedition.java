@@ -2,6 +2,7 @@ package com.project.expedition.model;
 
 import com.project.expedition.etat.EtatExpedition;
 import com.project.expedition.etat.Preparation;
+import com.project.expedition.observer.ObservateurExpedition;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -15,6 +16,7 @@ public class Expedition {
     private final String reference;
     private final Colis colis;
     private final List<Troncon> troncons = new ArrayList<>();
+    private final List<ObservateurExpedition> observateurs = new ArrayList<>();
     private EtatExpedition etat;
 
     public Expedition(Colis colis) {
@@ -89,6 +91,26 @@ public class Expedition {
             throw new IllegalArgumentException("Le nouvel état est obligatoire");
         }
         this.etat = nouvelEtat;
+        notifierObservateurs();
+    }
+
+    public void ajouterObservateur(ObservateurExpedition observateur) {
+        if (observateur == null) {
+            throw new IllegalArgumentException("L'observateur est obligatoire");
+        }
+        if (!observateurs.contains(observateur)) {
+            observateurs.add(observateur);
+        }
+    }
+
+    public void supprimerObservateur(ObservateurExpedition observateur) {
+        observateurs.remove(observateur);
+    }
+
+    private void notifierObservateurs() {
+        for (ObservateurExpedition observateur : new ArrayList<>(observateurs)) {
+            observateur.notifier(this);
+        }
     }
 
     public String getReference() {
